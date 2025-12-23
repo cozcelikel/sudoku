@@ -129,7 +129,9 @@ int solve(char **map)
 int main(int ac, char **av)
 {
     char **map;
+    int    i;
 
+    i = 0;
     if (ac != 2)
         return write(1, "Usage: ./sudoku map.txt\n", 24), 1;
 
@@ -141,6 +143,12 @@ int main(int ac, char **av)
         print_map(map);
     else
         write(1, "No solution\n", 12);
-
+    while (i < 9)
+    {
+        free(map[i]);
+        i++;
+    }
+    free(map);
+    
     return 0;
 }
